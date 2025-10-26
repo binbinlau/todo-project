@@ -2,6 +2,8 @@
 export interface Product {
   id: string;
   name: string;
+  image?: string; // 产品图片URL
+  ingredients?: string; // 产品原料
   quantity: number;
   unitPrice: number;
   payments?: Payment[];

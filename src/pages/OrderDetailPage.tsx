@@ -229,7 +229,9 @@ const OrderDetailPage: React.FC = () => {
           <table className="products-table">
             <thead>
               <tr>
+                <th>产品图片</th>
                 <th>产品名称</th>
+                <th>产品原料</th>
                 <th>数量</th>
                 <th>单价</th>
                 <th>小计</th>
@@ -248,7 +250,17 @@ const OrderDetailPage: React.FC = () => {
                 
                 return (
                   <tr key={product.id}>
+                    <td>
+                      {product.image ? (
+                        <div className="product-image-small">
+                          <img src={product.image} alt={product.name} />
+                        </div>
+                      ) : (
+                        <span>-</span>
+                      )}
+                    </td>
                     <td>{product.name}</td>
+                    <td>{product.ingredients || '-'}</td>
                     <td>{product.quantity}</td>
                     <td>{formatCurrency(product.unitPrice)}</td>
                     <td>{formatCurrency(productTotal)}</td>

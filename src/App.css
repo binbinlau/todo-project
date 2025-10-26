@@ -1181,6 +1181,23 @@ tr:hover td:last-child {
   border-bottom: 1px solid var(--border-color);
 }
 
+/* 产品详情页小图片样式 */
+.product-image-small {
+  width: 60px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-image-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .products-table th {
   background-color: var(--primary-color);
   color: white;
@@ -1601,6 +1618,81 @@ tr:hover td:last-child {
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--border-color);
   animation: fadeIn var(--transition-slow) ease-out;
+}
+
+/* 图片上传组件样式 */
+.image-upload-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.image-upload-label {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
+}
+
+.upload-placeholder {
+  width: 100%;
+  height: 150px;
+  border: 2px dashed #ddd;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.upload-placeholder:hover {
+  border-color: #007bff;
+  background: #e7f3ff;
+}
+
+.upload-placeholder span:first-child {
+  font-size: 32px;
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.upload-placeholder span:last-child {
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.image-preview {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.change-image-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.image-preview:hover .change-image-text {
+  opacity: 1;
 }
 
 .products-container {

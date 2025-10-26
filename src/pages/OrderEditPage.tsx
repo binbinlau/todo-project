@@ -16,6 +16,8 @@ const OrderEditPage: React.FC = () => {
     {
       id: generateId(),
       name: '',
+      image: '',
+      ingredients: '',
       quantity: 1,
       unitPrice: 0
     }
@@ -49,9 +51,25 @@ const OrderEditPage: React.FC = () => {
     setProducts([...products, {
       id: generateId(),
       name: '',
+      image: '',
+      ingredients: '',
       quantity: 1,
       unitPrice: 0
     }]);
+  };
+  
+  // 处理图片上传
+  const handleImageUpload = (productId: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      // 这里使用FileReader来模拟图片上传，实际项目中应该上传到服务器
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const imageUrl = event.target?.result as string;
+        updateProductField(productId, 'image', imageUrl);
+      };
+      reader.readAsDataURL(file);
+    }
   };
   
   // 删除产品行
@@ -184,6 +202,31 @@ const OrderEditPage: React.FC = () => {
                 </div>
                 <div className="form-row">
                   <div className="form-group">
+                    <label>产品图片</label>
+                    <div className="image-upload-container">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => handleImageUpload(product.id, e)}
+                        style={{ display: 'none' }}
+                        id={`image-upload-${product.id}`}
+                      />
+                      <label htmlFor={`image-upload-${product.id}`} className="image-upload-label">
+                        {product.image ? (
+                          <div className="image-preview">
+                            <img src={product.image} alt="产品图片" />
+                            <span className="change-image-text">更换图片</span>
+                          </div>
+                        ) : (
+                          <div className="upload-placeholder">
+                            <span>+</span>
+                            <span>上传图片</span>
+                          </div>
+                        )}
+                      </label>
+                    </div>
+                  </div>
+                  <div className="form-group">
                     <label>产品名称 *</label>
                     <input
                       type="text"
@@ -191,6 +234,15 @@ const OrderEditPage: React.FC = () => {
                       onChange={(e) => updateProductField(product.id, 'name', e.target.value)}
                       placeholder="输入产品名称"
                       required
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>产品原料</label>
+                    <input
+                      type="text"
+                      value={product.ingredients || ''}
+                      onChange={(e) => updateProductField(product.id, 'ingredients', e.target.value)}
+                      placeholder="输入产品原料"
                     />
                   </div>
                   <div className="form-group">
